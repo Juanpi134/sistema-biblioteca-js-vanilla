@@ -5,6 +5,11 @@ import { Socio } from "./models/Socio.js";
 import { Bibliotecario } from "./models/Bibliotecario.js";
 import { Prestamo } from "./models/Prestamo.js";
 
+
+import { SocioRepository } from "./repositories/SocioRepository.js";
+import { EjemplarRepository } from "./repositories/EjemplarRepository.js";
+
+/*
 // 1. Crear un libro
 const libro = new Libro(
     1,
@@ -69,3 +74,55 @@ ejemplar1.devolver();
 
 console.log(prestamo.obtenerEstado());
 console.log(ejemplar1.obtenerEstado());
+
+*/
+// Libros
+const libro1 = new Libro(
+    1,
+    "El principito",
+    "Antoine de Saint-Exupéry",
+    "9780156012195",
+    "Literatura"
+);
+
+// Ejemplares
+const ejemplar1 = new Ejemplar(1, "INV-001", libro1);
+const ejemplar2 = new Ejemplar(2, "INV-002", libro1);
+
+// Socios
+const socio1 = new Socio(
+    1,
+    "Juan",
+    "Pérez",
+    "12345678",
+    "juan@email.com"
+);
+
+const socio2 = new Socio(
+    2,
+    "María",
+    "Gómez",
+    "87654321",
+    "maria@email.com"
+);
+
+// Repositorios
+const socioRepository = new SocioRepository([
+    socio1,
+    socio2
+]);
+
+const ejemplarRepository = new EjemplarRepository([
+    ejemplar1,
+    ejemplar2
+]);
+
+// Consultas
+const socioEncontrado = socioRepository.buscarPorId(1);
+const ejemplarEncontrado = ejemplarRepository.buscarPorId(2);
+
+console.log(socioEncontrado.obtenerNombreCompleto());
+console.log(ejemplarEncontrado.obtenerCodigoInventario());
+
+console.log(socioRepository.listarTodos());
+console.log(ejemplarRepository.listarTodos());

@@ -1,4 +1,3 @@
-
 import { Prestamo } from "../models/Prestamo.js";
 
 export class BibliotecaService {
