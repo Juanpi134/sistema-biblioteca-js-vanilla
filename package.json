@@ -1,0 +1,21 @@
+{
+  "name": "sistema-biblioteca-js-vanilla",
+  "version": "1.0.0",
+  "description": "",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Juanpi134/sistema-biblioteca-js-vanilla.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Juanpi134/sistema-biblioteca-js-vanilla/issues"
+  },
+  "homepage": "https://github.com/Juanpi134/sistema-biblioteca-js-vanilla#readme"
+}
