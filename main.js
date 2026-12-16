@@ -9,6 +9,13 @@ import { Prestamo } from "./models/Prestamo.js";
 import { SocioRepository } from "./repositories/SocioRepository.js";
 import { EjemplarRepository } from "./repositories/EjemplarRepository.js";
 
+
+import { BibliotecarioRepository } from "./repositories/BibliotecarioRepository.js";
+import { PrestamoRepository } from "./repositories/PrestamoRepository.js";
+
+import { BibliotecaService } from "./services/BibliotecaService.js";
+
+
 /*
 // 1. Crear un libro
 const libro = new Libro(
@@ -76,6 +83,7 @@ console.log(prestamo.obtenerEstado());
 console.log(ejemplar1.obtenerEstado());
 
 */
+/*
 // Libros
 const libro1 = new Libro(
     1,
@@ -126,3 +134,101 @@ console.log(ejemplarEncontrado.obtenerCodigoInventario());
 
 console.log(socioRepository.listarTodos());
 console.log(ejemplarRepository.listarTodos());
+*/
+
+
+
+// 1. Crear los libros
+const libro1 = new Libro(
+    1,
+    "El principito",
+    "Antoine de Saint-Exupéry",
+    "9780156012195",
+    "Literatura"
+);
+
+// 2. Crear ejemplares
+const ejemplar1 = new Ejemplar(1, "INV-001", libro1);
+const ejemplar2 = new Ejemplar(2, "INV-002", libro1);
+
+// 3. Crear socios
+const socio1 = new Socio(
+    1,
+    "Juan",
+    "Pérez",
+    "12345678",
+    "juan@email.com"
+);
+
+const socio2 = new Socio(
+    2,
+    "María",
+    "Gómez",
+    "87654321",
+    "maria@email.com"
+);
+
+// 4. Crear bibliotecarios
+const bibliotecario1 = new Bibliotecario(
+    1,
+    "Carlos",
+    "Rodríguez",
+    "11222333"
+);
+
+// 5. Instanciar repositorios
+const socioRepository = new SocioRepository([
+    socio1,
+    socio2
+]);
+
+const ejemplarRepository = new EjemplarRepository([
+    ejemplar1,
+    ejemplar2
+]);
+
+const bibliotecarioRepository = new BibliotecarioRepository([
+    bibliotecario1
+]);
+
+const prestamoRepository = new PrestamoRepository();
+
+// 6. Inyectar dependencias en el servicio
+const bibliotecaService = new BibliotecaService(
+    socioRepository,
+    ejemplarRepository,
+    bibliotecarioRepository,
+    prestamoRepository
+);
+
+// 7. Realizar un préstamo
+try {
+    const prestamo = bibliotecaService.realizarPrestamo(
+        1,
+        1,
+        1
+    );
+
+    console.log("PRÉSTAMO REGISTRADO");
+    console.log("ID:", prestamo.obtenerId());
+    console.log("Socio:", prestamo.obtenerSocio().obtenerNombreCompleto());
+    console.log("Ejemplar:", prestamo.obtenerEjemplar().obtenerCodigoInventario());
+    console.log("Estado:", prestamo.obtenerEstado());
+
+    console.log("Ejemplar disponible:", ejemplar1.estaDisponible());
+
+} catch (error) {
+    console.error("Error:", error.message);
+}
+
+// 8. Consultar todos los préstamos
+console.log("LISTADO DE PRÉSTAMOS");
+
+bibliotecaService.consultarPrestamos().forEach(prestamo => {
+    console.log({
+        id: prestamo.obtenerId(),
+        socio: prestamo.obtenerSocio().obtenerNombreCompleto(),
+        ejemplar: prestamo.obtenerEjemplar().obtenerCodigoInventario(),
+        estado: prestamo.obtenerEstado()
+    });
+});
