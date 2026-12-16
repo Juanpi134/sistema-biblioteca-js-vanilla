@@ -65,17 +65,24 @@ export class Prestamo {
             fechaActual > this.#fechaVencimiento;
     }
 
+
     registrarDevolucion(fechaDevolucion = new Date()) {
+
+        const fecha = new Date(fechaDevolucion);
+
+        if (Number.isNaN(fecha.getTime())) {
+            throw new Error("La fecha de devolución no es válida");
+        }
 
         if (this.estaDevuelto()) {
             throw new Error("El préstamo ya fue devuelto");
         }
 
-        if (fechaDevolucion < this.#fechaPrestamo) {
+        if (fecha < this.#fechaPrestamo) {
             throw new Error("La devolución no puede ser anterior al préstamo");
         }
 
-        this.#fechaDevolucion = new Date(fechaDevolucion);
+        this.#fechaDevolucion = fecha;
     }
 
     obtenerEstado(fechaActual = new Date()) {

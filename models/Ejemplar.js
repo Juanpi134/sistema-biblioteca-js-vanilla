@@ -37,6 +37,11 @@ export class Ejemplar {
         return this.#estado === "DISPONIBLE";
     }
 
+    estaDeBaja() {
+        return this.#estado === "BAJA";
+    }
+
+
     prestar() {
 
         if (!this.estaDisponible()) {
